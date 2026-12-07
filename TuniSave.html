@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TuniSave — Compte d’épargne</title>
+<style>
+:root{--ink:#344054;--muted:#718096;--blue:#e5f0ff;--violet:#f0e9ff;--yellow:#fff5d6;--green:#e5f4eb;--pink:#ffedf0;--line:#e6eaf0;--shadow:0 9px 28px #60749a12}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f8ff,#fbf7ff 58%,#fffaf0);font-family:Segoe UI,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1500px;margin:auto;padding:26px 20px 45px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#cfe4ff,#e8d9ff);display:grid;place-items:center;font-size:25px}.brand h1{font-size:24px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.tag{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:#69758a;font-size:12px}
+.panel{background:#ffffffed;border:1px solid #edf0f5;border-radius:19px;padding:19px;box-shadow:var(--shadow);margin-bottom:17px}.panel h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(145px,1fr));gap:13px}.field label{display:block;font-size:12px;font-weight:650;color:#64748b;margin:0 0 6px}.field input,.field select{width:100%;border:1px solid #dfe5ee;border-radius:10px;padding:10px 11px;background:#fbfcff;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:#a9c9ef;box-shadow:0 0 0 3px #eaf3ff}.sub,.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:9px}
+.rate-row,.op-row,.holiday-row{display:grid;gap:9px;align-items:end;margin:9px 0}.rate-row{grid-template-columns:1fr 1fr 1fr auto}.op-row{grid-template-columns:1fr 1.1fr 1.1fr 1fr 1.25fr auto}.holiday-row{grid-template-columns:1.1fr 1.3fr auto}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer;color:#42526b;background:var(--blue)}.btn:hover{filter:brightness(.98)}.btn.violet{background:var(--violet)}.btn.yellow{background:var(--yellow)}.btn.dark{background:#536987;color:white}.btn.danger{background:var(--pink);color:#a34c61}.btn.small{padding:8px 10px;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}.metric{border-radius:16px;padding:15px 16px;border:1px solid #edf0f5}.metric:nth-child(1){background:var(--blue)}.metric:nth-child(2){background:var(--violet)}.metric:nth-child(3){background:var(--yellow)}.metric:nth-child(4){background:var(--green)}.metric span{display:block;color:#64748b;font-size:12px}.metric strong{display:block;font-size:21px;margin-top:7px;font-variant-numeric:tabular-nums}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:separate;border-spacing:0;width:100%;min-width:1400px;font-size:12px;font-variant-numeric:tabular-nums}th{background:#eef3fb;color:#46556d;text-align:center;padding:11px 8px;white-space:nowrap}td{padding:9px 8px;border-top:1px solid #edf0f4;text-align:right;white-space:nowrap}td:first-child{text-align:left}tbody tr:nth-child(even){background:#fcfdff}tbody tr.cap{background:#fff6dc;font-weight:700}tbody tr.opening{background:#edf5ff}.empty{text-align:center!important;color:#8995a7;padding:27px}.status{padding:11px 13px;border-radius:10px;background:#f1f7ff;color:#526781;font-size:12px;margin-top:12px}.status.error{background:#fff0f1;color:#a64d5a}.foot{text-align:center;color:#8993a4;font-size:11px;margin-top:23px}
+@media(max-width:850px){.grid,.cards{grid-template-columns:repeat(2,1fr)}.op-row{grid-template-columns:1fr 1fr}.rate-row{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:500px){.grid,.cards{grid-template-columns:1fr}.wrap{padding:15px 10px}.panel{padding:14px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">✧</div><div><h1>TuniSave</h1><p>Gestion intelligente des comptes d’épargne</p></div></div><div class="tag">HTML · CSS · JavaScript</div></header>
+
+<section class="panel"><h2>① Paramètres du compte</h2><div class="grid">
+<div class="field"><label>Capital initial</label><input id="opening" type="number" min="0" step=".001" value=""></div>
+<div class="field"><label>Date de l’opération initiale (Dop)</label><input id="dop" type="date" value=""></div>
+
+<div class="field"><label>Date d’arrêté / fin de calcul</label><input id="end" type="date" value=""></div>
+<div class="field"><label>Taux d’impôt (%)</label><input id="tax" type="number" min="0" max="100" step=".01" value=""></div>
+<div class="field"><label>Base annuelle</label><select id="base"><option value="360">360 jours</option><option value="365">365 jours</option><option value="366">366 jours</option></select></div>
+<div class="field"><label>Devise</label><select id="currency"><option>TND</option><option>EUR</option><option>USD</option></select></div></div>
+<div class="sub">Les champs sont vides au démarrage. Pour le versement initial, la date de valeur est identique à la date de l’opération initiale. Les opérations suivantes utilisent la règle +7 jours pour un versement et −7 jours pour un retrait, avec ajustement en cas de jour férié.</div></section>
+
+<section class="panel"><h2>② Calendrier des jours fériés</h2>
+<div class="grid" id="fixedHolidays">
+  <div class="field"><label>01/01 — Jour de l’An</label><input value="Fixe chaque année" disabled></div>
+  <div class="field"><label>14/01 — Révolution</label><input value="Fixe chaque année" disabled></div>
+  <div class="field"><label>20/03 — Indépendance</label><input value="Fixe chaque année" disabled></div>
+  <div class="field"><label>09/04 — Journée des Martyrs</label><input value="Fixe chaque année" disabled></div>
+  <div class="field"><label>01/05 — Fête du Travail</label><input value="Fixe chaque année" disabled></div>
+  <div class="field"><label>25/07 — Fête de la République</label><input value="Fixe chaque année" disabled></div>
+  <div class="field"><label>13/08 — Fête de la Femme</label><input value="Fixe chaque année" disabled></div>
+  <div class="field"><label>15/10 — Fête de l’Évacuation</label><input value="Fixe chaque année" disabled></div>
+</div>
+<div class="grid" style="margin-top:14px">
+  <div class="field"><label>Aïd el-Fitr — 1er jour</label><input id="eid1" type="date"></div>
+  <div class="field"><label>Aïd el-Fitr — 2e jour</label><input id="eid2" type="date"></div>
+</div>
+<div class="note">Les jours fériés civils sont fixes et non modifiables. Seules les deux dates de l’Aïd el-Fitr peuvent être saisies. Si la date de valeur calculée tombe un jour férié, elle est décalée au prochain jour non férié pour un versement, ou au jour non férié précédent pour un retrait.</div></section>
+
+<section class="panel"><h2>③ Barème des taux de rémunération</h2><div id="rates"></div><div class="actions"><button class="btn violet small" id="addRate">＋ Ajouter une période de taux</button></div><div class="note">Ajoutez les périodes et les taux annuels correspondant à votre compte. Aucun taux n’est prérempli.</div></section>
+
+<section class="panel"><h2>④ Opérations du livret</h2><div id="operations"></div>
+<div class="actions"><button class="btn small" id="addDeposit">＋ Versement</button><button class="btn yellow small" id="addWithdrawal">－ Retrait</button><button class="btn dark" id="calculate">Calculer le compte</button><button class="btn danger small" id="reset">Réinitialiser</button></div>
+<div id="status" class="status">La date de valeur du premier versement et celles des opérations suivantes sont calculées automatiquement selon les règles +7 jours / −7 jours, avec ajustement des jours fériés.</div></section>
+
+<section class="cards"><div class="metric"><span>Solde final</span><strong id="finalBalance">—</strong></div><div class="metric"><span>Intérêts bruts cumulés</span><strong id="grossTotal">—</strong></div><div class="metric"><span>Impôt retenu</span><strong id="taxTotal">—</strong></div><div class="metric"><span>Intérêts nets capitalisés</span><strong id="netTotal">—</strong></div></section>
+
+<section class="panel"><h2>⑤ Tableau de compte — détail des calculs</h2><div class="table-wrap"><table><thead><tr>
+<th>Source</th><th>Dop</th><th>Dv</th><th>D<br>(Débit)</th><th>C<br>(Crédit)</th><th>SD</th><th>SC</th><th>NjC</th><th>TxC %</th><th>NC</th><th>IC</th><th>TxImpC</th><th>ImpC</th><th>IC_net</th><th>Cap_IC</th>
+</tr></thead><tbody id="results"><tr><td class="empty" colspan="15">Le tableau de calcul apparaîtra ici.</td></tr></tbody></table></div>
+<div class="note">Formules : IC = capital × taux annuel × nombre de jours / base annuelle ; ImpC = IC × taux d’impôt ; IC_net = IC − ImpC. Le nombre de jours correspond à la différence entre deux dates de valeur : jour de départ inclus, dernier jour exclu. Les intérêts nets sont capitalisés à chaque arrêté trimestriel. Les dates de valeur automatiques suivent la convention paramétrée ci-dessus, issue de l’exercice fourni ; elles ne prétendent pas remplacer les règles contractuelles propres à chaque banque. Le traitement des jours fériés agit sur le calcul de la date de valeur, et non comme une rémunération supplémentaire.</div></section>
+<div class="foot">TuniSave · TuniSave · application pédagogique de simulation financière</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3});
+const pct=n=>Number(n||0).toLocaleString('fr-TN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const dateFmt=s=>s?new Date(s+'T12:00:00').toLocaleDateString('fr-FR'):'—';
+const iso=d=>d.toISOString().slice(0,10);
+function shiftDate(s,n){let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)}
+const FIXED_HOLIDAY_MD = ['01-01','01-14','03-20','04-09','05-01','07-25','08-13','10-15'];
+function isHoliday(date){
+ if(!date)return false;
+ const md=date.slice(5);
+ return FIXED_HOLIDAY_MD.includes(md) || date===$('eid1').value || date===$('eid2').value;
+}
+function autoValueDate(type,dop){
+ if(!dop)return '';
+ const direction=type==='R'?-1:1;
+ let candidate=shiftDate(dop,direction*7);
+ // Si la date de valeur tombe un jour férié, avancer/reculer jusqu'au jour non férié.
+ while(isHoliday(candidate))candidate=shiftDate(candidate,direction);
+ return candidate;
+}
+function addRate(start='',end='',rate=''){
+ let r=document.createElement('div');r.className='rate-row';
+ r.innerHTML=`<div class="field"><label>Début de période</label><input type="date" class="rstart" value="${start}"></div><div class="field"><label>Fin de période</label><input type="date" class="rend" value="${end}"></div><div class="field"><label>Taux annuel (%)</label><input type="number" min="0" step=".01" class="rrate" value="${rate}"></div><button class="btn danger small remove">Supprimer</button>`;
+ r.querySelector('.remove').onclick=()=>r.remove();$('rates').appendChild(r);
+}
+function addOp(type='V',dop='',dv='',amount='',label=''){
+ let r=document.createElement('div');r.className='op-row';
+ r.innerHTML=`<div class="field"><label>Nature</label><select class="otype"><option value="V" ${type==='V'?'selected':''}>Versement</option><option value="R" ${type==='R'?'selected':''}>Retrait</option></select></div>
+ <div class="field"><label>Date opération (Dop)</label><input class="odop" type="date" value="${dop}"></div>
+ <div class="field"><label>Date de valeur (Dv)</label><input class="odv" type="date" value="${dv}"></div>
+ <div class="field"><label>Montant</label><input class="oamount" type="number" min=".001" step=".001" value="${amount}"></div>
+ <div class="field"><label>Libellé</label><input class="olabel" value="${label}" placeholder="Ex. Versement espèces"></div>
+ <div style="display:flex;gap:5px"><button class="btn violet small auto">Dv auto</button><button class="btn danger small remove">×</button></div>`;
+ const typeEl=r.querySelector('.otype'),dopEl=r.querySelector('.odop'),dvEl=r.querySelector('.odv');
+ r.querySelector('.auto').onclick=()=>{dvEl.value=autoValueDate(typeEl.value,dopEl.value)};
+ typeEl.onchange=()=>{if(dopEl.value)dvEl.value=autoValueDate(typeEl.value,dopEl.value)};
+ r.querySelector('.remove').onclick=()=>r.remove();
+ $('operations').appendChild(r);
+}
+function readRates(){return [...document.querySelectorAll('.rate-row')].map(r=>({start:r.querySelector('.rstart').value,end:r.querySelector('.rend').value,rate:Number(r.querySelector('.rrate').value)})).filter(r=>r.start&&r.rate>=0).sort((a,b)=>a.start.localeCompare(b.start))}
+function rateAt(date,rs){let a=rs.filter(r=>r.start<=date&&(!r.end||date<=r.end)).sort((x,y)=>y.start.localeCompare(x.start));return a.length?a[0].rate:0}
+function daysBetween(a,b){return Math.max(0,Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000))}
+function quarterEnds(start,end){let out=[],d=new Date(start+'T12:00:00');d.setDate(1);while(iso(d)<=end){let m=d.getMonth();if([2,5,8,11].includes(m)){let s=iso(new Date(d.getFullYear(),m+1,0));if(s>start&&s<=end)out.push(s)}d.setMonth(d.getMonth()+1)}return [...new Set(out)].sort()}
+function calculate(){
+ const opening=Number($('opening').value),opDate=$('dop').value,firstValue=$('dv').value,end=$('end').value,tax=Number($('tax').value),base=Number($('base').value),currency=$('currency').value,status=$('status');
+ if(!opDate||!firstValue||!end||!Number.isFinite(opening)||opening<0||firstValue<opDate||end<firstValue||tax<0||tax>100){status.className='status error';status.textContent='Vérifiez les paramètres : dates cohérentes, capital positif ou nul et impôt entre 0 et 100 %.';return}
+ let rs=readRates();if(!rs.length){status.className='status error';status.textContent='Ajoutez au moins une période de taux.';return}
+ let ops=[...document.querySelectorAll('.op-row')].map(r=>({type:r.querySelector('.otype').value,dop:r.querySelector('.odop').value,dv:r.querySelector('.odv').value,amount:Number(r.querySelector('.oamount').value),label:r.querySelector('.olabel').value||(r.querySelector('.otype').value==='V'?'Versement':'Retrait')})).filter(o=>o.dop&&o.dv&&o.amount>0);
+ if(ops.some(o=>o.dv<firstValue||o.dv>end)){status.className='status error';status.textContent='Une date de valeur est située hors de la période du compte.';return}
+ ops.sort((a,b)=>a.dv.localeCompare(b.dv)||a.dop.localeCompare(b.dop));
+ let qends=quarterEnds(firstValue,end),events=[{kind:'opening',date:firstValue,dop:opDate,amount:opening,label:'Versement initial'}];
+ ops.forEach(o=>events.push({kind:o.type==='V'?'deposit':'withdrawal',date:o.dv,dop:o.dop,amount:o.amount,label:o.label}));
+ qends.forEach(d=>events.push({kind:'capitalization',date:d,dop:d,amount:0,label:'Capitalisation IC'}));
+ if(!qends.includes(end))events.push({kind:'final',date:end,dop:end,amount:0,label:'Fin de période'});
+ const priority={opening:0,capitalization:1,final:2,deposit:3,withdrawal:3};
+ events.sort((a,b)=>a.date.localeCompare(b.date)||(priority[a.kind]-priority[b.kind]));
+ let balance=0,last=firstValue,accrued=0,gross=0,taxTotal=0,netTotal=0,rows=[],error='';
+ for(let e of events){
+  let n=daysBetween(last,e.date),rate=rateAt(last,rs),interest=balance>0?balance*rate/100*n/base:0,withholding=interest*tax/100,net=interest-withholding;
+  if(n){gross+=interest;taxTotal+=withholding;netTotal+=net;accrued+=net}
+  let debit=0,credit=0,cap=0;
+  if(e.kind==='opening'||e.kind==='deposit'){credit=e.amount;balance+=credit}
+  if(e.kind==='withdrawal'){if(e.amount>balance+1e-8){error=`Retrait impossible (${e.label}, ${dateFmt(e.date)}) : montant supérieur au solde disponible (${money(balance)} ${currency}).`;break}debit=e.amount;balance-=debit}
+  if(e.kind==='capitalization'||e.kind==='final'){cap=accrued;balance+=cap;accrued=0}
+  let capitalForPeriod=balance-credit+debit-cap;
+  rows.push({label:e.label,dop:e.dop,dv:e.date,debit,credit,sd:balance<0?-balance:0,sc:balance>0?balance:0,n,rate,nc:capitalForPeriod*n,interest,tax,withholding,net,cap,kind:e.kind});
+  last=e.date;
+ }
+ if(error){status.className='status error';status.textContent=error;return}
+ $('results').innerHTML=rows.map(x=>`<tr class="${x.kind==='capitalization'||x.kind==='final'?'cap':x.kind==='opening'?'opening':''}"><td>${x.label}</td><td>${dateFmt(x.dop)}</td><td>${dateFmt(x.dv)}</td><td>${x.debit?money(x.debit):'—'}</td><td>${x.credit?money(x.credit):'—'}</td><td>${x.sd?money(x.sd):'—'}</td><td>${x.sc?money(x.sc):'—'}</td><td>${x.n||'—'}</td><td>${pct(x.rate)}</td><td>${x.nc?money(x.nc):'—'}</td><td>${x.interest?money(x.interest):'—'}</td><td>${pct(x.tax)}</td><td>${x.withholding?money(x.withholding):'—'}</td><td>${x.net?money(x.net):'—'}</td><td>${x.cap?money(x.cap):'—'}</td></tr>`).join('');
+ $('finalBalance').textContent=money(balance)+' '+currency;$('grossTotal').textContent=money(gross)+' '+currency;$('taxTotal').textContent=money(taxTotal)+' '+currency;$('netTotal').textContent=money(netTotal)+' '+currency;
+ status.className='status';status.textContent=`Calcul terminé : ${rows.length} lignes générées. Les intérêts nets ont été capitalisés aux arrêtés trimestriels.`;
+}
+function resetAll(){['opening','dop','end'].forEach(id=>$(id).value='');$('tax').value='';$('rates').innerHTML='';$('operations').innerHTML='';$('holidays').innerHTML='';$('results').innerHTML='<tr><td class="empty" colspan="15">Le tableau de calcul apparaîtra ici.</td></tr>';['finalBalance','grossTotal','taxTotal','netTotal'].forEach(id=>$(id).textContent='—');$('status').className='status';$('status').textContent='Formulaire réinitialisé.'}
+$('addRate').onclick=()=>addRate();$('addDeposit').onclick=()=>addOp('V');$('addWithdrawal').onclick=()=>addOp('R');$('calculate').onclick=calculate;$('reset').onclick=resetAll;
+
+// L’application démarre vide : toutes les données sont saisies par l’utilisateur.
+</script></body></html>
